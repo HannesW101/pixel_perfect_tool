@@ -1,0 +1,24 @@
+cmake_minimum_required(VERSION 3.28)
+project(PixelPerfectTool LANGUAGES CXX)
+
+set(CMAKE_CXX_STANDARD 20)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+include(FetchContent)
+
+find_package(SFML 3.0.2 COMPONENTS graphics window system QUIET)
+
+if (NOT SFML_FOUND)
+    message(STATUS "SFML 3.0.2 not found locally. Fetching from GitHub...")
+
+    FetchContent_Declare(
+        SFML
+        GIT_REPOSITORY https://github.com/SFML/SFML.git
+        GIT_TAG        3.0.2
+    )
+    FetchContent_MakeAvailable(SFML)
+endif()
+
+add_executable(PixelPerfectTool main.cpp)
+
+target_link_libraries(PixelPerfectTool PRIVATE sfml-graphics sfml-window sfml-system)
